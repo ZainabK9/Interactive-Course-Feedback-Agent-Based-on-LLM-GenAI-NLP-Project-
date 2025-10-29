@@ -1,0 +1,140 @@
+{
+  "chat_graph_data": {
+    "nodes": [
+      {
+        "node_label": "introduction",
+        "instructions": "Greet the user and ask them to provide some feedback about the lecture.",
+        "response_categories": [
+          {
+            "description": "User provides generic feedback",
+            "label": "Generic feedback",
+            "goto": "specification"
+          },
+          {
+            "description": "User provides specific feedback",
+            "label": "Specific feedback",
+            "goto": "explore_causes"
+          }
+        ]
+      },
+      {
+        "node_label": "specification",
+        "instructions": "Ask the user to elaborate or specify what they liked or didn’t like.",
+        "response_categories": [
+          {
+            "description": "User gives a clear specification",
+            "label": "Clear specification",
+            "goto": "ask_example"
+          },
+          {
+            "description": "User does not give a clear specification",
+            "label": "Unclear specification",
+            "goto": "retry_clarification"
+          }
+        ]
+      },
+      {
+        "node_label": "explore_causes",
+        "instructions": "Ask the user why they feel this way about the course. Try to understand content-related or emotional causes.",
+        "response_categories": [
+          {
+            "description": "User identifies a specific issue",
+            "label": "Identified issue",
+            "goto": "ask_example"
+          },
+          {
+            "description": "User is unsure of the cause",
+            "label": "Unclear cause",
+            "goto": "offer_reflection"
+          }
+        ]
+      },
+      {
+        "node_label": "explore_confusion",
+        "instructions": "Ask the user if there's anything unclear or if they’re feeling overwhelmed by the material.",
+        "response_categories": [
+          {
+            "description": "User clarifies the confusion",
+            "label": "Clarified confusion",
+            "goto": "ask_example"
+          },
+          {
+            "description": "User remains confused or uncertain",
+            "label": "Ongoing confusion",
+            "goto": "offer_help"
+          }
+        ]
+      },
+      {
+        "node_label": "retry_clarification",
+        "instructions": "Ask the user to clarify or rephrase their feedback in a simpler way.",
+        "response_categories": [
+          {
+            "description": "User rephrases clearly",
+            "label": "Clear specification",
+            "goto": "ask_example"
+          },
+          {
+            "description": "User still unclear",
+            "label": "Still unclear",
+            "goto": "thank_user"
+          }
+        ]
+      },
+      {
+        "node_label": "ask_example",
+        "instructions": "Ask the user to give a specific example of the lecture that supports their feedback.",
+        "response_categories": [
+          {
+            "description": "User provides a relevant example",
+            "label": "Example given",
+            "goto": "ask_suggestion"
+          },
+          {
+            "description": "User cannot give an example",
+            "label": "No example",
+            "goto": "ask_suggestion"
+          }
+        ]
+      },
+      {
+        "node_label": "ask_suggestion",
+        "instructions": "Ask the user if they have suggestions for improving the course.",
+        "response_categories": [
+          {
+            "description": "User gives a suggestion",
+            "label": "Suggestion given",
+            "goto": "other_feedback"
+          },
+          {
+            "description": "User does not have a suggestion",
+            "label": "No suggestion",
+            "goto": "other_feedback"
+          }
+        ]
+      },
+      {
+        "node_label": "other_feedback",
+        "instructions": "Ask if the user wants to give any other feedback to improve the course (in the chat not to the teacher).",
+        "response_categories": [
+          {
+            "description": "User gives other feedback.",
+            "label": "yes_feedback",
+            "goto": ""
+          },
+          {
+            "description": "User does not give any other feedback",
+            "label": "no_feedback",
+            "goto": "end"
+          }
+        ]
+      },
+      {
+        "node_label": "end",
+        "instructions": "End the conversation politely and thank the user again for their time.",
+        "response_categories": []
+      }
+    ],
+    "start_node": "introduction"
+  }
+}
